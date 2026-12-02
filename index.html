@@ -3,162 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>생활꿀템연구소 | @life_kkultem.lab</title>
+  <title>생활꿀템연구소</title>
   <meta name="description" content="돈 아까운 건 거르고, 삶의 질 올라간 자취·생활꿀템만 정리합니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --ink: #f8fafc;
-      --muted: #a1a8b8;
-      --accent: #f59e0b;
-      --border: #2a303d;
-      --pill: #222733;
+      --bg: #0d0d0c;
+      --ink: #f4f2ed;
+      --body: #cfccc5;
+      --muted: #8f8b83;
+      --accent: #e5d2b3;
+      --line: rgba(244, 242, 237, 0.13);
+      --hover: rgba(244, 242, 237, 0.04);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--accent); color: var(--bg); }
     body {
-      margin: 0;
-      padding: 28px 16px 48px;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 72px;
+      word-break: keep-all;
     }
     .wrap {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
     }
     .header {
-      text-align: center;
-      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
     }
     .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 9999px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--card);
-      box-shadow: 0 4px 16px rgba(31, 29, 26, 0.08);
-      margin-bottom: 12px;
+      flex-shrink: 0;
     }
     h1 {
-      margin: 0 0 4px;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
     }
     .handle {
-      font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .bio {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 13.5px;
       color: var(--muted);
+    }
+    .intro {
+      padding: 24px 0 28px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--body);
+      text-wrap: pretty;
     }
     .disclosure {
-      background: var(--pill);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.55;
       color: var(--muted);
-      text-align: center;
-      margin-bottom: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
     .list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      list-style: none;
     }
-    .item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+      padding: 20px 6px;
+      border-bottom: 1px solid var(--line);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: background 0.15s ease;
     }
-    .item:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
+    .row:hover {
+      background: var(--hover);
     }
     .num {
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--pill);
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.02em;
-    }
-    .info {
-      flex: 1;
-      min-width: 0;
-    }
-    .cat {
-      font-size: 11px;
-      color: var(--accent);
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--accent);
     }
-    .title {
-      font-size: 15px;
-      font-weight: 700;
+    .name {
+      font-size: 16px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 3px;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
     .desc {
-      font-size: 12.5px;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: var(--muted);
-      line-height: 1.4;
     }
-    .cta {
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: #0f1115;
-      background: var(--accent);
-      padding: 7px 12px;
-      border-radius: 8px;
+    .arrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
     }
     .socials {
-      margin-top: 26px;
+      margin-top: 36px;
       display: flex;
-      justify-content: center;
-      gap: 10px;
+      gap: 20px;
     }
-    .social-btn {
-      font-size: 12.5px;
+    .socials a {
+      font-size: 13.5px;
       color: var(--muted);
       text-decoration: none;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      background: var(--card);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .social-btn:hover {
-      border-color: var(--accent);
+    .socials a:hover {
       color: var(--ink);
-    }
-    .footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 11.5px;
-      color: #8f877d;
-      line-height: 1.6;
+      border-color: var(--accent);
     }
   </style>
 </head>
@@ -166,84 +133,75 @@
   <main class="wrap">
     <header class="header">
       <img class="avatar" src="./profile.jpg" alt="생활꿀템연구소 프로필">
-      <h1>생활꿀템연구소</h1>
-      <div class="handle">@life_kkultem.lab</div>
-      <p class="bio">돈 아까운 건 거르고, 삶의 질 올라간 생활꿀템만 모읍니다.<br>게시글에 안내된 번호를 눌러 쿠팡에서 바로 확인하세요.</p>
+      <div>
+        <h1>생활꿀템연구소</h1>
+        <div class="handle">@life_kkultem.lab</div>
+      </div>
     </header>
 
-    <div class="disclosure">
-      이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-    </div>
+    <p class="intro">돈 아까운 건 거르고, 써보고 삶의 질이 올라간 자취·생활꿀템만 정리합니다. 게시글에 안내된 번호를 눌러 쿠팡에서 바로 확인하세요.</p>
 
-    <section class="list" aria-label="추천 상품 목록">
-      <a class="item" href="https://link.coupang.com/a/i7oYMvcnOC" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">01</div>
-        <div class="info">
-          <div class="cat">겨울 자취 · 소형가전</div>
-          <div class="title">홈플래닛 초음파 가습기 4L</div>
-          <div class="desc">상부 급수 · 통세척 간편 · 2만 원대 대용량</div>
+    <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <nav class="list" aria-label="추천 상품 목록">
+      <a class="row" href="https://link.coupang.com/a/i7oYMvcnOC" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">01</span>
+        <div>
+          <div class="name">홈플래닛 초음파 가습기 4L</div>
+          <div class="desc">상부 급수, 통세척 간편, 2만 원대 대용량</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
 
-      <a class="item" href="https://link.coupang.com/a/i7pOxUAdYO" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">02</div>
-        <div class="info">
-          <div class="cat">겨울 의류 · 생활꿀템</div>
-          <div class="title">필립스 보풀제거기 GC026</div>
-          <div class="desc">니트·코트·담요 보풀 깔끔 정리 · 1만 원대</div>
+      <a class="row" href="https://link.coupang.com/a/i7pOxUAdYO" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">02</span>
+        <div>
+          <div class="name">필립스 보풀제거기 GC026</div>
+          <div class="desc">니트·코트·담요 보풀 정리, 1만 원대</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
 
-      <a class="item" href="https://link.coupang.com/a/i7pRdPGWWW" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">03</div>
-        <div class="info">
-          <div class="cat">겨울 난방 · 절약템</div>
-          <div class="title">일월 워셔블 전기요 싱글</div>
-          <div class="desc">물세탁 가능 · 자취방 보일러 난방비 절감</div>
+      <a class="row" href="https://link.coupang.com/a/i7pRdPGWWW" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">03</span>
+        <div>
+          <div class="name">일월 워셔블 전기요 싱글</div>
+          <div class="desc">물세탁 가능, 자취방 겨울 난방비 절감</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
 
-      <a class="item" href="https://link.coupang.com/a/i7pTmPivvg" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">04</div>
-        <div class="info">
-          <div class="cat">겨울 단열 · 원룸 필수</div>
-          <div class="title">3M 방풍 문풍지</div>
-          <div class="desc">창틀·현관문 틈새 웃풍 차단 · 1만 원 이하</div>
+      <a class="row" href="https://link.coupang.com/a/i7pTmPivvg" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">04</span>
+        <div>
+          <div class="name">3M 방풍 문풍지</div>
+          <div class="desc">창틀·현관문 틈새 웃풍 차단, 1만 원 이하</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
 
-      <a class="item" href="https://link.coupang.com/a/i7pVadlpBI" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">05</div>
-        <div class="info">
-          <div class="cat">겨울 출퇴근 · 휴대템</div>
-          <div class="title">오아 충전식 손난로</div>
-          <div class="desc">양면 발열 + 보조배터리 겸용 · 1~2만 원대</div>
+      <a class="row" href="https://link.coupang.com/a/i7pVadlpBI" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">05</span>
+        <div>
+          <div class="name">오아 충전식 손난로</div>
+          <div class="desc">양면 발열, 보조배터리 겸용, 1~2만 원대</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
 
-      <a class="item" href="https://link.coupang.com/a/i7pWy3gSgC" target="_blank" rel="noopener noreferrer nofollow">
-        <div class="num">06</div>
-        <div class="info">
-          <div class="cat">겨울 결로 · 욕실 청소</div>
-          <div class="title">홈스타 바르기만 하면 곰팡이싹</div>
-          <div class="desc">흘러내리지 않는 젤 타입 · 창틀·실리콘 곰팡이 제거</div>
+      <a class="row" href="https://link.coupang.com/a/i7pWy3gSgC" target="_blank" rel="noopener noreferrer nofollow">
+        <span class="num">06</span>
+        <div>
+          <div class="name">홈스타 바르기만 하면 곰팡이싹</div>
+          <div class="desc">흘러내리지 않는 젤 타입, 창틀·실리콘 곰팡이 제거</div>
         </div>
-        <div class="cta">보기</div>
+        <span class="arrow">쿠팡 보기</span>
       </a>
-    </section>
-
-    <nav class="socials">
-      <a class="social-btn" href="https://www.threads.com/@life_kkultem.lab" target="_blank" rel="noopener noreferrer">Threads 바로가기</a>
-      <a class="social-btn" href="https://www.instagram.com/life_kkultem.lab/" target="_blank" rel="noopener noreferrer">Instagram 바로가기</a>
     </nav>
 
-    <footer class="footer">
-      @life_kkultem.lab · 생활꿀템연구소
+    <footer class="socials">
+      <a href="https://www.threads.com/@life_kkultem.lab" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="https://www.instagram.com/life_kkultem.lab/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </footer>
   </main>
 </body>
